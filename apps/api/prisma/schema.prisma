@@ -1,0 +1,32 @@
+generator client {
+ provider = "prisma-client-js"
+}
+
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+
+model State {
+ id        String @id @default(cuid())
+ code      String @unique
+ name      String
+ districts District[]
+}
+
+model District {
+ id        String @id @default(cuid())
+ code      String @unique
+ name      String
+ stateCode String
+ state     State @relation(fields:[stateCode], references:[code])
+ villages  Village[]
+}
+
+model Village {
+ id           String @id @default(cuid())
+ code         String @unique
+ name         String
+ districtCode String
+ district     District @relation(fields:[districtCode], references:[code])
+}
